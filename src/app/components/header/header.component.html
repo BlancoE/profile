@@ -1,0 +1,141 @@
+<header class="fixed top-0 inset-x-0 z-50 h-16
+         bg-white border-b border-gray-200
+         dark:bg-neutral-900 dark:border-neutral-700">
+
+    <nav class="max-w-2xl mx-auto flex items-center justify-between p-4 sm:px-6">
+        <!-- Logo -->
+        <div class="flex-none">
+            <a href="/" class="text-xl font-semibold text-gray-800 dark:text-white">
+                {{ profileName }}
+            </a>
+        </div>
+
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex items-center gap-8">
+            <a href="#profile-hero"
+                class="text-gray-700 hover:text-gray-900 dark:text-neutral-300 dark:hover:text-white transition">
+                About
+            </a>
+            <a href="#projects"
+                class="text-gray-700 hover:text-gray-900 dark:text-neutral-300 dark:hover:text-white transition">
+                Projects
+            </a>
+            <a href="#experience"
+                class="text-gray-700 hover:text-gray-900 dark:text-neutral-300 dark:hover:text-white transition">
+                Experience
+            </a>
+            <a href="#skills"
+                class="text-gray-700 hover:text-gray-900 dark:text-neutral-300 dark:hover:text-white transition">
+                Skills
+            </a>
+            <a href="#contact"
+                class="px-4 py-2 bg-gray-800 text-white rounded-full hover:bg-gray-900 dark:bg-white dark:text-neutral-800 dark:hover:bg-neutral-200 transition">
+                Contact
+            </a>
+            <!-- Dark Mode Toggle -->
+            @if (currentTheme !== 'dark') {
+            <button (click)="changeTheme('dark')"
+                class="p-2 rounded-lg bg-gray-100 hover:bg-gray-200 dark:bg-neutral-800 dark:hover:bg-neutral-700 transition">
+                <svg class="w-5 h-5 text-gray-700" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                </svg>
+            </button>
+            } @else {
+            <button (click)="changeTheme('light')"
+                class="p-2 rounded-lg bg-gray-100 hover:bg-gray-200 dark:bg-neutral-800 dark:hover:bg-neutral-700 transition">
+                <svg class="w-5 h-5 text-white" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <path d="M12 2v2"></path>
+                    <path d="M12 20v2"></path>
+                    <path d="m4.93 4.93 1.41 1.41"></path>
+                    <path d="m17.66 17.66 1.41 1.41"></path>
+                    <path d="M2 12h2"></path>
+                    <path d="M20 12h2"></path>
+                    <path d="m6.34 17.66-1.41 1.41"></path>
+                    <path d="m19.07 4.93-1.41 1.41"></path>
+                </svg>
+            </button>
+            }
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <div class="md:hidden flex items-center gap-3">
+            <!-- Dark Mode Toggle Mobile -->
+            @if (currentTheme !== 'dark') {
+            <button (click)="changeTheme('dark')"
+                class="p-2 rounded-lg bg-gray-100 hover:bg-gray-200 dark:bg-neutral-800 dark:hover:bg-neutral-700 transition">
+                <svg class="w-5 h-5 text-gray-700" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                </svg>
+            </button>
+            } @else {
+            <button (click)="changeTheme('light')"
+                class="p-2 rounded-lg bg-gray-100 hover:bg-gray-200 dark:bg-neutral-800 dark:hover:bg-neutral-700 transition">
+                <svg class="w-5 h-5 text-white" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <path d="M12 2v2"></path>
+                    <path d="M12 20v2"></path>
+                    <path d="m4.93 4.93 1.41 1.41"></path>
+                    <path d="m17.66 17.66 1.41 1.41"></path>
+                    <path d="M2 12h2"></path>
+                    <path d="M20 12h2"></path>
+                    <path d="m6.34 17.66-1.41 1.41"></path>
+                    <path d="m19.07 4.93-1.41 1.41"></path>
+                </svg>
+            </button>
+            }
+            <!-- Hamburger Menu -->
+            <button (click)="toggleMenu()"
+                class="p-2 rounded-lg bg-gray-100 hover:bg-gray-200 dark:bg-neutral-800 dark:hover:bg-neutral-700 transition">
+                @if (!mobileMenuOpen) {
+                <svg class="w-6 h-6 text-gray-800 dark:text-white" fill="none" stroke="currentColor"
+                    viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16">
+                    </path>
+                </svg>
+                }
+                @if (mobileMenuOpen) {
+                <svg class="w-6 h-6 text-gray-800 dark:text-white" fill="none" stroke="currentColor"
+                    viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+                    </path>
+                </svg>
+                }
+
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    @if (mobileMenuOpen) {
+    <div class="md:hidden bg-white dark:bg-neutral-900 border-b border-gray-200 dark:border-neutral-700">
+        <div class="max-w-2xl mx-auto px-4 sm:px-6 py-4 space-y-3">
+            <a href="#profile-hero" (click)="toggleMenu()"
+                class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-gray-900 dark:text-neutral-300 dark:hover:bg-neutral-800 dark:hover:text-white rounded transition">
+                About
+            </a>
+            <a href="#projects" (click)="toggleMenu()"
+                class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-gray-900 dark:text-neutral-300 dark:hover:bg-neutral-800 dark:hover:text-white rounded transition">
+                Projects
+            </a>
+            <a href="#experience" (click)="toggleMenu()"
+                class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-gray-900 dark:text-neutral-300 dark:hover:bg-neutral-800 dark:hover:text-white rounded transition">
+                Experience
+            </a>
+            <a href="#skills" (click)="toggleMenu()"
+                class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-gray-900 dark:text-neutral-300 dark:hover:bg-neutral-800 dark:hover:text-white rounded transition">
+                Skills
+            </a>
+            <a href="#contact" (click)="toggleMenu()"
+                class="block px-4 py-2 bg-gray-800 text-white rounded hover:bg-gray-900 dark:bg-white dark:text-neutral-800 dark:hover:bg-neutral-200 transition text-center">
+                Contact
+            </a>
+        </div>
+    </div>
+    }
+
+</header>

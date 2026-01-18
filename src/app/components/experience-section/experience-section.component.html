@@ -1,0 +1,62 @@
+<section id="experience" class="w-full py-12 sm:py-16 px-4 sm:px-6 border-t border-gray-200 dark:border-neutral-700">
+    <div class="max-w-2xl mx-auto">
+        <h2 class="text-2xl font-bold text-gray-800 dark:text-white mb-8">
+            Experience
+        </h2>
+
+        <div class="space-y-8">
+            @for (experience of workExperience; track experience.id) {
+
+            <!-- ITEM -->
+            <div class="group relative flex gap-x-5">
+
+                <!-- COLUMNA IZQUIERDA: CIRCULO + LINEA -->
+                <div class="relative
+                 after:absolute after:top-10 after:bottom-0 after:start-5
+                 after:w-px after:bg-gray-300 dark:after:bg-neutral-700
+                 group-last:after:hidden">
+                    <!-- CIRCULO -->
+                    <div class="relative z-10 size-10 rounded-full
+                   bg-white dark:bg-neutral-900
+                   border border-gray-300 dark:border-neutral-700
+                   flex items-center justify-center
+                   overflow-hidden">
+                        <img [src]="experience.logo" [alt]="experience.company" class="w-full h-full object-cover" />
+                    </div>
+                </div>
+
+                <!-- COLUMNA DERECHA: CONTENIDO -->
+                <div class="grow pb-8 group-last:pb-0">
+                    <div class="mb-1">
+                        <span class="text-sm text-gray-600 dark:text-neutral-400">
+                            {{ experience.startYear }} -
+                            {{ experience.endYear ? experience.endYear : 'Present' }}
+                        </span>
+                    </div>
+
+                    <h3 class="text-xl font-semibold text-gray-800 dark:text-white">
+                        {{ experience.position }}
+                    </h3>
+
+                    <p class="text-gray-600 dark:text-neutral-400 mb-3">
+                        {{ experience.company }}
+                    </p>
+
+                    <p class="text-gray-700 dark:text-neutral-300 mb-4">
+                        {{ experience.description }}
+                    </p>
+
+                    @if (experience.accomplishments && experience.accomplishments.length > 0) {
+                    <ul class="list-disc list-inside space-y-1 text-gray-700 dark:text-neutral-300 text-sm">
+                        @for (accomplishment of experience.accomplishments; track accomplishment) {
+                        <li>{{ accomplishment }}</li>
+                        }
+                    </ul>
+                    }
+                </div>
+
+            </div>
+            }
+        </div>
+    </div>
+</section>
