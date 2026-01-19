@@ -2,7 +2,7 @@ name: Deploy Angular to GitHub Pages
 
 on:
   push:
-    branches: ['deploy']
+    branches: ['ui']
   workflow_dispatch:
 
 permissions:
